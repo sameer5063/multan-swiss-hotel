@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #ece0c8;
+  --color-sand-deep: #ddcfae;
+  --color-forest: #1c3a2e;
+  --color-forest-deep: #12271f;
+  --color-cream: #faf6ef;
+  --color-parchment: #f3ecdd;
+  --color-brass: #b08d4a;
+  --color-brass-deep: #8a6d34;
+  --color-terra: #c07a3e;
+  --color-multani: #1f5b8b;
+  --color-ink: #201c15;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.font-display { font-family: var(--font-display); }
+
+/* focus visibility — WCAG AA */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #1f5b8b;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* editorial rules */
+.rule-brass { height: 2px; background: linear-gradient(90deg, #b08d4a, transparent); }
+.kicker {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #6b5f46; font-weight: 700;
+}
+.card-shadow { box-shadow: 0 18px 50px -22px rgba(28, 58, 46, 0.35); }
+
+/* tile pattern strip inspired by Multan blue tiles */
+.tile-strip {
+  background-color: #1c3a2e;
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(176,141,74,.55) 2px, transparent 2.5px),
+    radial-gradient(circle at 36px 36px, rgba(31,91,139,.5) 2px, transparent 2.5px);
+  background-size: 48px 48px;
+}
+
+/* asymmetric photo treatment */
+.photo-frame { border: 1px solid rgba(32,28,21,.14); padding: 10px; background: #fff; }
+.photo-frame img { display: block; width: 100%; height: auto; }
+
+/* admin tables */
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.admin-table th { text-align: left; font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase; color: #5c5546; padding: 10px 12px; border-bottom: 2px solid #e5dcc6; background: #faf6ef; }
+.admin-table td { padding: 10px 12px; border-bottom: 1px solid #eee5d2; vertical-align: top; }
+.admin-table tr:hover td { background: #fdfaf3; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-weight: 600; border-radius: 999px; padding: .7rem 1.35rem; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; cursor: pointer; border: 1px solid transparent; }
+.btn:active { transform: translateY(1px); }
+.btn-forest { background: #1c3a2e; color: #faf6ef; }
+.btn-forest:hover { background: #12271f; }
+.btn-brass { background: #b08d4a; color: #1d180f; }
+.btn-brass:hover { background: #97773a; color: #fff; }
+.btn-ghost { border-color: #1c3a2e; color: #1c3a2e; background: transparent; }
+.btn-ghost:hover { background: #1c3a2e; color: #faf6ef; }
+
+.field { width: 100%; border: 1px solid #d8cdae; background: #fff; border-radius: 10px; padding: .7rem .9rem; font-size: 1rem; }
+.field::placeholder { color: #9a917e; }
+label.lbl { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .35rem; color: #3d382c; }
+
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: .18rem .7rem; font-size: .75rem; font-weight: 700; letter-spacing: .02em; }
+.badge-pending, .badge-new { background: #f6e7c6; color: #7a5a17; }
+.badge-confirmed, .badge-approved, .badge-booked { background: #dcead9; color: #234d28; }
+.badge-cancelled, .badge-rejected, .badge-lost { background: #f3d7d2; color: #7c2d22; }
+.badge-checked_in, .badge-contacted { background: #d7e5ef; color: #1f4d6b; }
+.badge-checked_out { background: #e4e0d4; color: #4a4436; }
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* lightbox */
+.lightbox-backdrop { background: rgba(18, 39, 31, 0.92); }
+
+/* skip link */
+.skip-link { position: absolute; left: -9999px; top: 0; background: #1c3a2e; color: #fff; padding: .6rem 1rem; z-index: 100; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; }
+
+/* Urdu greeting */
+.urdu { font-family: "Noto Nastaliq Urdu", "Jameel Noori", serif; }
